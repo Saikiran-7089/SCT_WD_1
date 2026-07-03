@@ -1,0 +1,656 @@
+/* Modern Responsive Design Framework & Variables */
+:root {
+    --primary-glow: #8f94fb;
+    --primary-bg: #4e54c8;
+    --dark-bg: #0d0d11;
+    --card-bg: #ffffff;
+    --text-dark: #1d1d1f;
+    --text-muted: #515154;
+    --text-light: #ffffff;
+    --body-bg: #f8f9fa;
+    --border-color: rgba(255, 255, 255, 0.15);
+    
+    /* Layout Constants */
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Global Selectors (From Template) */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* 2. Navigation Bar (From Template) */
+nav {
+    position:fixed;
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items: center;
+    background:transparent;
+    transition:0.5s ease-in-out;
+    z-index: 1000;
+}
+
+/* Navbar Scrolled Style (From Template) */
+nav.scrolled {
+    background: rgba(13, 13, 17, 0.85);
+    padding: 15px 8%;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+nav.scrolled .logo {
+    color: var(--text-light);
+}
+
+.logo-dot {
+    color: var(--primary-glow);
+    display: inline-block;
+}
+
+/* Navigation Links (From Template) */
+ul {
+    display:flex;
+    list-style:none;
+    align-items: center;
+}
+
+ul li {
+    margin-left:40px;
+}
+
+ul li a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration:none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 8px 0;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+ul li a:hover,
+ul li a.active {
+    color: var(--text-light);
+}
+
+ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-glow);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+ul li a:hover::after,
+ul li a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Mobile Toggle Hamburger */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-light);
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+
+/* 3. General Section Setup (From Template) */
+section {
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding: 100px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Section Header Utilities */
+.tagline {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary-glow);
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.section-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 4. Home Hero Section (From Template) */
+#home {
+    background: linear-gradient(135deg, rgba(78, 84, 200, 0.95), rgba(143, 148, 251, 0.85)), url('images/hero.png') no-repeat center center;
+    background-size: cover;
+    color:white;
+    text-align: center;
+    position: relative;
+}
+
+#home h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    max-width: 900px;
+}
+
+#home h1 .highlight {
+    background: linear-gradient(to right, #ffffff, var(--primary-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#home p {
+    font-size: 1.25rem;
+    font-weight: 300;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* Hero buttons */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Button UI Components */
+.btn {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--text-light);
+    color: var(--primary-bg);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--text-light);
+    border-color: var(--text-light);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-light);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-light);
+    transform: translateY(-3px);
+}
+
+#home button {
+    /* Retains support for the template's bare button */
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    border: none;
+    background-color: var(--text-light);
+    color: var(--primary-bg);
+    transition: var(--transition-smooth);
+}
+
+#home button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Animated decorative background bubble particles */
+.floating-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+.bubble-1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    left: -100px;
+    animation: floatParticle 8s infinite ease-in-out;
+}
+
+.bubble-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 50px;
+    right: -50px;
+    animation: floatParticle 12s infinite ease-in-out alternate;
+}
+
+@keyframes floatParticle {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* 5. About Section (From Template) */
+#about {
+    background:#ffffff;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+#about h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+}
+
+#about p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+}
+
+.about-subtext {
+    font-size: 0.95rem;
+    font-weight: 300;
+    border-left: 3px solid var(--primary-bg);
+    padding-left: 15px;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: var(--body-bg);
+    padding: 24px 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary-bg);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* 6. Services Section (From Template) */
+#services {
+    background:#f4f5f8;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+#services h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.services-header {
+    margin-bottom: 50px;
+    max-width: 600px;
+}
+
+.services-header p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+/* Cards Grid Panel (From Template) */
+.cards {
+    display:flex;
+    gap:30px;
+    width: 100%;
+}
+
+/* Card item (From Template) */
+.card {
+    flex: 1;
+    padding:45px 35px;
+    background:var(--card-bg);
+    border-radius:20px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(78, 84, 200, 0.08);
+    border-color: rgba(78, 84, 200, 0.2);
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(78, 84, 200, 0.1);
+    color: var(--primary-bg);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    transition: var(--transition-smooth);
+}
+
+.card:hover .card-icon {
+    background-color: var(--primary-bg);
+    color: var(--text-light);
+}
+
+.card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* 7. Contact Section (From Template) */
+#contact {
+    background:var(--dark-bg);
+    color:white;
+    align-items: flex-start;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#contact h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+#contact p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    width: 100%;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-icon {
+    font-size: 1.25rem;
+}
+
+/* Contact Form Grid Styles */
+.contact-form-panel {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.form-group input,
+.form-group textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-glow);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 8. Footer Section (From Template) */
+footer {
+    background-color: var(--dark-bg);
+    color: rgba(255, 255, 255, 0.4);
+    padding: 40px 8%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.footer-copy {
+    font-size: 0.85rem;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 24px;
+}
+
+.social-icon {
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: var(--transition-smooth);
+}
+
+.social-icon:hover {
+    color: var(--text-light);
+}
+
+/* 9. Responsive Mobile Views */
+@media (max-width: 991px) {
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .cards {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #home h1 {
+        font-size: 2.8rem;
+    }
+    
+    nav {
+        padding: 20px 5%;
+    }
+    
+    nav.scrolled {
+        padding: 12px 5%;
+    }
+    
+    .menu-toggle {
+        display: flex;
+    }
+    
+    /* Responsive navbar drawer slide-down */
+    ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background-color: #0d0d11;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 50px 40px;
+        z-index: 1000;
+        transition: right 0.4s ease-in-out;
+        border-left: 1px solid var(--border-color);
+        box-shadow: -10px 0 35px rgba(0,0,0,0.3);
+    }
+    
+    ul.active {
+        right: 0;
+    }
+    
+    ul li {
+        margin-left: 0;
+        margin-bottom: 30px;
+    }
+    
+    ul li a {
+        font-size: 1.1rem;
+    }
+    
+    /* Toggle active hamburger animations */
+    .menu-toggle.open span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.open span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
